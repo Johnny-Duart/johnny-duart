@@ -1,55 +1,72 @@
 # Olá, eu sou o Jonathan Duarte 👋
 
-Estudante de **Ciência da Computação** (Anhanguera Educacional) e Técnico em Manutenção e Suporte em TI. Desenvolvedor com foco em **Back-End (Python)**, desenvolvimento de **APIs RESTful** e **Inteligência Artificial aplicada (RAG)**.
+Desenvolvedor com foco em **back-end**, **IA aplicada** e sistemas com regra de negócio complexa. Trabalho com **Python** (Django, DRF, Flask) e **TypeScript** (Next.js, React), modelo bancos **SQL** e escrevo **testes automatizados**.
 
-Tenho foco em modelagem de dados, regras de negócio sólidas e arquitetura de software, utilizando ferramentas modernas de IA para acelerar o aprendizado contínuo e a prototipação de interfaces completas.
-
----
-
-### 🛠️ Stack Principal & Ferramentas
-
-* **Foco Principal (Back-End):** Python, Django, Django REST Framework, Flask, SQL (PostgreSQL, SQLite)
-* **Arquitetura & Boas Práticas:** Modelagem de Banco, Autenticação JWT, Controle de Acesso (RBAC), Testes com Pytest, Documentação Swagger/OpenAPI
-* **IA & Engenharia de Dados:** LangChain, Ollama, FAISS (Bancos Vetoriais), Pandas, Matplotlib
-* **Processamento & Infra:** Django Q (Tarefas Assíncronas/Filas), Docker (básico/dev), Git & GitHub
-* **Front-End & Integração:** Consumo de APIs REST com React, Vite, Axios, HTML5 e TailwindCSS (foco em prototipagem e integração funcional com o backend)
+Curso Ciência da Computação na Anhanguera (conclusão em 2028) e, em paralelo, o técnico em Manutenção e Suporte em Informática no João XXIII (conclusão em 2027), que me deu base em hardware, sistemas operacionais e redes. Hoje estagio em suporte de TI e busco **estágio em desenvolvimento de software, dados ou IA**.
 
 ---
 
-### 🚀 Projetos em Destaque
+## 🚚 Em destaque: TMS para uma transportadora (freelance)
 
-#### 🏥 [Sistema Clínico Multi-Tenant & Agendamento Inteligente](https://github.com/Johnny-Duart/sistema-clinico-multitenant)
-Plataforma clínica multi-especialidade construída para resolver problemas reais de gestão e agendamento médico.
-* **Minha Atuação no Back-End:** Desenvolvi a arquitetura central da API em Django REST Framework, modelagem do banco com isolamento lógico por clínica (multi-tenancy por coluna), motor dinâmico de slots de horários e prevenção de conflitos de agendamento (*double-booking*) via transações atômicas com tratamento de concorrência (`HTTP 409 Conflict`).
-* **Front-End & Integração:** Prototipação e integração de telas em React/Vite com autenticação JWT e interceptor Axios para renovação transparente de tokens.
-* **Tecnologias:** Python, Django, DRF, React, Vite, JWT, SQLite/PostgreSQL.
+Sistema de gestão de transportes construído do zero para uma transportadora do RS. **Código privado** por conter dados do cliente. Demonstração disponível em entrevista.
 
-#### 🤖 [Oráculo IA — Chatbot com RAG + Integração WhatsApp](https://github.com/Johnny-Duart/Oraculo_IA)
-Aplicação corporativa de IA para consulta inteligente em documentos e atendimento automatizado via mensageria.
-* **Minha Atuação no Back-End & IA:** Construí todo o pipeline de RAG (extração de PDFs/sites, chunking e indexação vetorial no FAISS), integração com LLMs locais via Ollama, filas de tarefas em background com Django Q para não travar a aplicação web e webhook com buffer de mensagens integrado à Evolution API.
-* **Tecnologias:** Python, Django, LangChain, Ollama, FAISS, Django Q, Docker, Evolution API.
+**O que o sistema faz**
+- Emissão de **CT-e e MDF-e** integrada à SEFAZ via API da Fiscal Contora, com geração do DACTE em PDF, cancelamento e carta de correção
+- Emissão de **CIOT** pela API da NDD Cargo e cálculo do **piso mínimo de frete da ANTT**, distância e pedágios
+- Regras fiscais: cálculo de **ICMS** e **CFOP** conforme a UF de origem e destino
+- **Financeiro**: títulos, caixa, comissões e DRE
+- **Controle de acesso** por empresa, filial e papel (RBAC), autenticação JWT e log de auditoria
 
-#### 🌶️ [Flask Blog API — RESTful com RBAC e Testes](https://github.com/Johnny-Duart/flask-blog-api)
-API RESTful desenvolvida do zero para consolidar boas práticas de arquitetura em camadas no ecossistema Flask.
-* **Minha Atuação no Back-End:** Implementação da arquitetura (controllers, models, schemas), autenticação JWT, controle de acesso baseado em papéis (`@requires_role`), serialização com Marshmallow e suíte de testes unitários e de integração com Pytest e banco em memória.
-* **Tecnologias:** Python, Flask, SQLAlchemy, Marshmallow, Pytest, Swagger/OpenAPI.
-
-#### 📊 [Análise de Telefonia Móvel no Brasil — Dados Anatel](https://github.com/Johnny-Duart/Analise-Anatel)
-Projeto de Análise Exploratória de Dados (EDA) focado na evolução da infraestrutura de telecomunicações no país.
-* **Atuação:** Limpeza e transformação de microdados públicos da Anatel, análise de migração tecnológica (2G/3G para 4G) e visualização de desigualdades regionais.
-* **Tecnologias:** Python, Pandas, Matplotlib, Jupyter Notebook.
+**Como foi construído**
+- Next.js 14 (App Router e rotas de API) + TypeScript + React
+- PostgreSQL com Prisma (migrations e seed) e validação com Zod
+- **40 arquivos de teste com Vitest.** As rejeições da SEFAZ encontradas viraram testes de regressão
+- Docker (build multi-stage) e deploy na Vercel
 
 ---
 
-### 📁 Outros Projetos
+## 🚀 Outros projetos
 
-* 🏦 [Sistema Bancário POO](https://github.com/Johnny-Duart/git-projeto-bancario-2.0) — Aplicação CLI focada nos pilares de Orientação a Objetos (Herança, Polimorfismo, Classes Abstratas).
-* 🐍 [Laboratório de Estudos Python](https://github.com/Johnny-Duart/Estudos) — Automações, scripts e testes práticos com a biblioteca padrão do Python.
+### 🤖 [Oráculo IA](https://github.com/Johnny-Duart/Oraculo_IA): chatbot com RAG + WhatsApp
+Base de conhecimento montada a partir de sites, PDFs e textos, consultada pela web ou pelo WhatsApp.
+- RAG com LangChain, FAISS e Ollama (chunking com overlap e busca por MMR)
+- Processamento em segundo plano com Django Q e webhook da Evolution API
+- 72 testes automatizados (funcionais e de segurança)
+
+`Python` `Django` `LangChain` `FAISS` `Ollama` `Docker`
+
+### 🏥 [Sistema Clínico Multi-Tenant](https://github.com/Johnny-Duart/Sistema-Clinico-Multitenant): agendamento para clínicas
+Projeto em dupla. Fui responsável pelo back-end.
+- API em Django REST Framework com isolamento de dados por clínica
+- Cálculo em tempo real dos horários livres e bloqueio de agendamento em horário ocupado (HTTP 409)
+- Autenticação JWT e 31 testes automatizados
+
+`Python` `Django REST Framework` `JWT` `React`
+
+### 🌶️ [Flask Blog API](https://github.com/Johnny-Duart/flask-blog-api)
+API REST em camadas com JWT, controle de acesso por papéis, documentação Swagger e testes com Pytest.
+
+`Python` `Flask` `SQLAlchemy` `Pytest`
+
+### 📊 [Análise Anatel](https://github.com/Johnny-Duart/Analise-Anatel)
+Análise exploratória de dados públicos da telefonia móvel no Brasil.
+
+`Python` `Pandas` `Matplotlib`
 
 ---
 
-### 🤝 Conecte-se Comigo
+## 🛠️ Stack
 
-* **LinkedIn:** [Johnny Duarte](https://linkedin.com/in/johnny-duart)
-* **GitHub:** [@Johnny-Duart](https://github.com/Johnny-Duart)
-* **E-mail:** devjonathanduarte@gmail.com
+- **Back-end:** Python, Django, DRF, Flask, TypeScript, Next.js (API Routes)
+- **Banco de dados:** PostgreSQL, SQLite, Prisma, SQLAlchemy
+- **Testes:** Pytest, Vitest
+- **IA:** LangChain, FAISS, Ollama, RAG
+- **Front-end:** React, Tailwind CSS
+- **Ferramentas:** Git, GitHub, Docker
+
+---
+
+## 🤝 Contato
+
+- **LinkedIn:** [Jonathan Duarte](https://www.linkedin.com/in/johnny-duart/)
+- **E-mail:** devjonathanduarte@gmail.com
