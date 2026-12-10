@@ -38,8 +38,8 @@ Base de conhecimento montada a partir de sites, PDFs e textos, consultada pela w
 ### 🏥 [Sistema Clínico Multi-Tenant](https://github.com/Johnny-Duart/Sistema-Clinico-Multitenant): agendamento para clínicas
 Projeto em dupla. Fui responsável pelo back-end.
 - API em Django REST Framework com isolamento de dados por clínica
-- Cálculo em tempo real dos horários livres e bloqueio de agendamento em horário ocupado (HTTP 409)
-- Autenticação JWT e 31 testes automatizados
+- Cálculo em tempo real dos horários livres e bloqueio de agendamento duplicado garantido pelo banco, mesmo com requisições simultâneas
+- Autenticação JWT e 36 testes automatizados
 
 `Python` `Django REST Framework` `JWT` `React`
 
